@@ -22,8 +22,10 @@ class WialonClient:
         response = requests.post(self.base_url, data=payload, timeout=self.timeout)
         response.raise_for_status()
         data = response.json()
-        if isinstance(data, dict) and data.get('error') is not None:
-            raise WialonError(f'Wialon API error svc={svc}: {data}')
+        if isinstance(data, dict):
+            err = data.get('error')
+            if err not in (None, 0):
+                raise WialonError(f'Wialon API error svc={svc}: {data}')
         return data
 
     def login(self) -> str:
