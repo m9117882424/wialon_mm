@@ -1,0 +1,9 @@
+[Unit]
+Description=Load yesterday Wialon MM report into PostgreSQL
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/wialon_mm
+EnvironmentFile=/opt/wialon_mm/.env
+ExecStart=/opt/wialon_mm/.venv/bin/python scripts/load_yesterday.py
