@@ -1,0 +1,14 @@
+[Unit]
+Description=Wialon MM FastAPI dashboard
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/wialon_mm
+EnvironmentFile=/opt/wialon_mm/.env
+ExecStart=/opt/wialon_mm/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8016
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
