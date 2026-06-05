@@ -82,7 +82,7 @@ def insert_log_start(report_date: date) -> int:
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "INSERT INTO wialon_mm_load_log(report_date, status) VALUES (%s, %s) RETURNING id",
+                'INSERT INTO wialon_mm_load_log(report_date, status) VALUES (%s, %s) RETURNING id',
                 (report_date, 'running'),
             )
             return int(cur.fetchone()[0])
@@ -92,11 +92,11 @@ def update_log(log_id: int, status: str, rows_loaded: int = 0, message: str | No
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                """
+                '''
                 UPDATE wialon_mm_load_log
                 SET finished_at = NOW(), status = %s, rows_loaded = %s, message = %s
                 WHERE id = %s
-                """,
+                ''',
                 (status, rows_loaded, message, log_id),
             )
 
@@ -109,7 +109,7 @@ def upsert_rows(rows: list[dict[str, Any]]) -> int:
         INSERT INTO wialon_mm_daily_work (
             report_date, grouping_raw, object_code, object_name, begin_at, end_at,
             motohours_text, motohours_seconds, motohours_hours,
-            active_work_pct, idle_pct, raw_row, loaded_at
+            active_work_pct, idle_pct, raw_row
         ) VALUES %s
         ON CONFLICT (report_date, grouping_raw, begin_at, end_at)
         DO UPDATE SET
@@ -124,28 +124,27 @@ def upsert_rows(rows: list[dict[str, Any]]) -> int:
             loaded_at = NOW()
     '''
 
-    values = []
-    for row in rows:
-        values.append(
-            (
-                row['report_date'],
-                row['grouping_raw'],
-                row['object_code'],
-                row['object_name'],
-                row['begin_at'],
-                row['end_at'],
-                row['motohours_text'],
-                row['motohours_seconds'],
-                row['motohours_hours'],
-                row['active_work_pct'],
-                row['idle_pct'],
-                json.dumps(to_jsonable(row['raw_row']), ensure_ascii=False),
-            )
+    values = [
+        (
+            row['report_date'],
+            row['grouping_raw'],
+            row['object_code'],
+            row['object_name'],
+            row['begin_at'],
+            row['end_at'],
+            row['motohours_text'],
+            row['motohours_seconds'],
+            row['motohours_hours'],
+            row['active_work_pct'],
+            row['idle_pct'],
+            json.dumps(to_jsonable(row['raw_row']), ensure_ascii=False),
         )
+        for row in rows
+    ]
 
     with get_conn() as conn:
         with conn.cursor() as cur:
-            psycopg2.extras.execute_values(cur, sql, values, template=None, page_size=500)
+            psycopg2.extras.execute_values(cur, sql, values, page_size=500)
     return len(rows)
 
 
