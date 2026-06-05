@@ -2,7 +2,7 @@
 Description=Daily Wialon MM report loader timer
 
 [Timer]
-OnCalendar=*-*-* 03:10:00
+OnCalendar=*-*-* 04:00:00
 Persistent=true
 Unit=wialon-mm-load-yesterday.service
 
