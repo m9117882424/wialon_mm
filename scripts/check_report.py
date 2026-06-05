@@ -1,5 +1,11 @@
 import argparse
+import sys
 from datetime import date
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from app.config import get_settings
 from app.loader import day_bounds, yesterday
@@ -30,7 +36,8 @@ if __name__ == '__main__':
         table_index = extract_table_index(report)
         total = row_count(report, table_index)
         print(f'date={target_date} table_index={table_index} report_rows={total}')
-        payload = client.get_result_rows(table_index, 0, min(max(total - 1, 0), 10))
+        index_to = min(max(total - 1, 0), 10)
+        payload = client.get_result_rows(table_index, 0, index_to)
         for raw in payload or []:
             print(normalize_report_row(raw, target_date))
     finally:
