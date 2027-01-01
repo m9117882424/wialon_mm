@@ -7,3 +7,7 @@
 ## Проверить по исходникам
 
 - [app/main.py](../../app/main.py)
+
+<!-- tsm:facts:start -->
+Проверьте `GET /health`, затем сводку `GET /api/summary`, детализацию `GET /api/rows` и динамику `GET /api/timeseries`.
+<!-- tsm:facts:end -->

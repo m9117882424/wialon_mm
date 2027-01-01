@@ -1,0 +1,29 @@
+{
+  "api": {
+    "files": {
+      "app/main.py": "6430fda63c2b7de122c7aa09e5a6d90e46e1e8407fcfa0925d705655f13370ec",
+      "app/report_parser.py": "bb822568b36acd3ffab01da222a597a87622bf4f723eee5006214c086a59ea72",
+      "docs/03-api/README.md": "d5fdb6c5aaa34b6d73e56ccf52485c874d09782bb35a29c639ae2dbc2dce892b"
+    },
+    "reason": "Исходная сверка по app/main.py. Проверьте `GET /health`, затем сводку `GET /api/summary`, детализацию `GET /api/rows` и динамику `GET /api/timeseries`."
+  },
+  "guides": {
+    "files": {
+      "app/main.py": "6430fda63c2b7de122c7aa09e5a6d90e46e1e8407fcfa0925d705655f13370ec",
+      "docs/06-user-guides/README.md": "b14680d07f47cac72feacdb5146c77e18f8d2de4fd7298f521cb658c8e17dfe1"
+    },
+    "reason": "Исходная сверка по app/main.py. Выберите дату. Сводка и строки используют одно значение параметра `date`."
+  },
+  "ops": {
+    "files": {
+      "app/loader.py": "b857da1dd4aa5b97974b1a7f2e4fe18410a5d86b9cee7b63bfeac4fc5820b9b1",
+      "deploy/wialon-mm-load-yesterday.service": "aa2e06b2c7696709b00075632b50a76d1f2999fe1c1ba5407f153ce68c89d8b5",
+      "deploy/wialon-mm-load-yesterday.timer": "442e873cfaa3c67af2cf56bb8f881b39881913b20783eb5ec2706400003e66b6",
+      "deploy/wialon-mm.service": "402d09656450032834a73935be1f22a46bdc70b1da4217329029ac6b51d24b80",
+      "docs/04-operations/README.md": "2b209ed26738ec749bbfd401e4dc3048a4f558dffe4669c722a5f6d619aaa917",
+      "scripts/load_range.py": "6721e24b28a96778008e109687c52170a94b0210f426421f5e64c4f1ebdef031",
+      "scripts/load_yesterday.py": "cd0861b214f06cd096985f083f3c70b57b1f9f7704503ad55391eb004fd23acf"
+    },
+    "reason": "Исходная сверка по deploy/wialon-mm-load-yesterday.timer. Плановое время загрузки за вчера в таймере — `04:00:00` ежедневно. Сверьте часовой пояс узла."
+  }
+}
