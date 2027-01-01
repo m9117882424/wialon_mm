@@ -8,3 +8,7 @@
 
 - [scripts/load_yesterday.py](../../scripts/load_yesterday.py)
 - [scripts/load_range.py](../../scripts/load_range.py)
+
+<!-- tsm:facts:start -->
+Плановое время загрузки за вчера в таймере — `04:00:00` ежедневно. Сверьте часовой пояс узла.
+<!-- tsm:facts:end -->
